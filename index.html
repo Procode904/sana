@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تسجيل الدخول | سنا بيوتي</title>
+
+  <style>
+    :root{
+      --bg: #F7F1EA;
+      --card: rgba(255,255,255,0.78);
+      --stroke: rgba(111, 90, 77, 0.18);
+      --text: #2B221C;
+      --muted: rgba(43,34,28,0.65);
+
+      --brand: #B79A84;
+      --brand-2: #8C6F5E;
+      --brand-3: #D8C6B8;
+      --danger: #B42318;
+      --ok: #027A48;
+
+      --shadow: 0 18px 60px rgba(43,34,28,0.16);
+      --shadow-soft: 0 10px 30px rgba(43,34,28,0.10);
+
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 10% 10%, #ffffff 0%, var(--bg) 52%, #F0E6DE 100%);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .bg-orbs::before,
+    .bg-orbs::after{
+      content:"";
+      position: fixed;
+      inset: auto;
+      width: 520px;
+      height: 520px;
+      border-radius: 999px;
+      filter: blur(32px);
+      opacity: .28;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at 30% 30%, var(--brand-3), transparent 58%),
+                  radial-gradient(circle at 70% 70%, var(--brand), transparent 62%);
+    }
+    .bg-orbs::before{ top:-140px; right:-180px; }
+    .bg-orbs::after{ bottom:-160px; left:-200px; opacity:.22; }
+
+    .wrap{
+      width: min(1040px, 100%);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 920px){
+      .wrap{ grid-template-columns: 1fr; }
+    }
+
+    .hero{
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,255,255,0.70), rgba(255,255,255,0.40));
+      box-shadow: var(--shadow-soft);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+    }
+
+    .hero .top{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 14px;
+    }
+
+    .logo{
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,0.8);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      box-shadow: 0 10px 24px rgba(43,34,28,0.10);
+    }
+    .logo img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .brand h1{
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: .2px;
+      line-height: 1.2;
+    }
+    .brand p{
+      margin: 4px 0 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pill{
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,0.6);
+      color: var(--brand-2);
+      display:flex;
+      gap: 8px;
+      align-items:center;
+      white-space: nowrap;
+    }
+    .dot{
+      width: 8px; height: 8px; border-radius: 99px;
+      background: var(--brand);
+      box-shadow: 0 0 0 6px rgba(183,154,132,0.15);
+    }
+
+    .hero h2{
+      margin: 12px 0 8px 0;
+      font-size: 36px;
+      line-height: 1.2;
+    }
+    .hero .sub{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 52ch;
+      line-height: 1.8;
+    }
+
+    .cats{
+      margin-top: 22px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 920px){
+      .cats{ grid-template-columns: 1fr; }
+    }
+
+    .cat{
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(255,255,255,0.62);
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 8px 20px rgba(43,34,28,0.06);
+    }
+    .cat:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(43,34,28,0.12);
+    }
+    .cat .t{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--brand-2);
+    }
+    .badge{
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand-3), rgba(183,154,132,0.35));
+      border: 1px solid rgba(183,154,132,0.32);
+      display:grid;
+      place-items:center;
+      color: var(--brand-2);
+      font-weight: 800;
+    }
+    .cat p{
+      margin: 8px 0 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .card{
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      min-height: 520px;
+      display:flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card h3{
+      margin: 0 0 6px 0;
+      font-size: 22px;
+    }
+    .card .hint{
+      margin: 0 0 18px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    form{ display:grid; gap: 12px; }
+
+    .field{
+      display:grid;
+      gap: 8px;
+    }
+    label{
+      font-size: 13px;
+      color: rgba(43,34,28,0.85);
+      font-weight: 650;
+    }
+
+    .control{
+      position: relative;
+      display:flex;
+      align-items:center;
+      border-radius: 16px;
+      border: 1px solid rgba(111,90,77,0.22);
+      background: rgba(255,255,255,0.70);
+      overflow:hidden;
+      box-shadow: 0 8px 18px rgba(43,34,28,0.06);
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    .control:focus-within{
+      border-color: rgba(183,154,132,0.70);
+      box-shadow: 0 14px 30px rgba(183,154,132,0.18);
+      transform: translateY(-1px);
+    }
+
+    .icon{
+      width: 44px;
+      height: 44px;
+      display:grid;
+      place-items:center;
+      color: var(--brand-2);
+      opacity: .9;
+      border-left: 1px solid rgba(111,90,77,0.12);
+      background: linear-gradient(135deg, rgba(216,198,184,0.35), rgba(183,154,132,0.10));
+      user-select:none;
+    }
+
+    input{
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      padding: 14px 12px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    input::placeholder{ color: rgba(43,34,28,0.38); }
+
+    .toggle{
+      border: 0;
+      background: transparent;
+      padding: 0 12px;
+      cursor: pointer;
+      color: var(--brand-2);
+      font-weight: 700;
+      opacity: .9;
+    }
+    .toggle:hover{ opacity: 1; }
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .check{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      user-select:none;
+    }
+    .check input{
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--brand-2);
+    }
+
+    .link{
+      font-size: 13px;
+      color: var(--brand-2);
+      text-decoration: none;
+      font-weight: 700;
+      opacity: .9;
+    }
+    .link:hover{ opacity: 1; text-decoration: underline; }
+
+    .btn{
+      margin-top: 6px;
+      border: 0;
+      cursor:pointer;
+      padding: 14px 14px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand-2), var(--brand));
+      box-shadow: 0 14px 34px rgba(140,111,94,0.28);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 18px 44px rgba(140,111,94,0.34);
+      filter: saturate(1.05);
+    }
+    .btn:active{ transform: translateY(0px); }
+
+    .msg{
+      margin-top: 10px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px dashed rgba(111,90,77,0.28);
+      background: rgba(255,255,255,0.55);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      display:none;
+    }
+    .msg.show{ display:block; }
+    .msg.ok{
+      border-color: rgba(2,122,72,0.35);
+      color: rgba(2,122,72,0.95);
+      background: rgba(2,122,72,0.06);
+    }
+    .msg.err{
+      border-color: rgba(180,35,24,0.35);
+      color: rgba(180,35,24,0.95);
+      background: rgba(180,35,24,0.06);
+    }
+
+    .footer{
+      margin-top: 16px;
+      display:flex;
+      align-items:center;
+      justify-content: center;
+      gap: 8px;
+      color: rgba(43,34,28,0.55);
+      font-size: 12px;
+    }
+
+    .sep{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      margin: 14px 0 6px;
+      color: rgba(43,34,28,0.45);
+      font-size: 12px;
+    }
+    .sep::before,.sep::after{
+      content:"";
+      height: 1px;
+      flex:1;
+      background: rgba(111,90,77,0.18);
+    }
+
+    .mini-actions{
+      display:flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .mini{
+      border: 1px solid rgba(111,90,77,0.22);
+      background: rgba(255,255,255,0.65);
+      color: var(--brand-2);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 750;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      box-shadow: 0 10px 22px rgba(43,34,28,0.06);
+    }
+    .mini:hover{
+      transform: translateY(-1px);
+      border-color: rgba(183,154,132,0.55);
+      box-shadow: 0 14px 30px rgba(43,34,28,0.10);
+    }
+
+    .note{
+      margin-top: 10px;
+      color: rgba(43,34,28,0.5);
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body class="bg-orbs">
+  <div class="wrap">
+    <section class="hero" aria-label="تعريف سنا بيوتي">
+      <div class="top">
+        <div class="brand">
+          <div class="logo" title="شعار سنا بيوتي">
+            <img src="logo.jpg" alt="شعار سنا بيوتي" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, rgba(216,198,184,0.8), rgba(183,154,132,0.35))'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;color:var(--brand-2)&quot;>س</span>';">
+          </div>
+          <div>
+            <h1>سنا بيوتي</h1>
+            <p>منتجات عناية وجمال مختارة بعناية</p>
+          </div>
+        </div>
+
+        <div class="pill"><span class="dot"></span>تجربة دخول أنيقة وسريعة</div>
+      </div>
+
+      <h2>جمالك يبدأ بخطوة بسيطة</h2>
+      <p class="sub">
+        سجّل دخولك للوصول إلى منتجات <b>سنا بيوتي</b> ضمن ثلاث فئات رئيسية:
+        العناية بالبشرة، المكياج، والعناية بالشعر.
+      </p>
+
+      <div class="cats">
+        <div class="cat">
+          <div class="t"><span class="badge">1</span> العناية بالبشرة</div>
+          <p>منتجات تنظيف، ترطيب، وحماية يومية لبشرة صحية ومشرقة.</p>
+        </div>
+        <div class="cat">
+          <div class="t"><span class="badge">2</span> المكياج</div>
+          <p>أساسيات مكياج بجودة عالية لإطلالة ثابتة وأنيقة.</p>
+        </div>
+        <div class="cat">
+          <div class="t"><span class="badge">3</span> العناية بالشعر</div>
+          <p>شامبو، ماسكات، وزيوت لتغذية الشعر ولمعانه.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card" aria-label="تسجيل الدخول">
+      <h3>تسجيل الدخول</h3>
+      <p class="hint">أدخل بياناتك للمتابعة إلى متجر سنا بيوتي.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <div class="control">
+            <input id="email" name="email" type="email" placeholder="example@email.com" autocomplete="username" required />
+            <div class="icon" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <div class="control">
+            <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" minlength="6" required />
+            <button class="toggle" type="button" id="togglePass" aria-label="إظهار/إخفاء كلمة المرور">إظهار</button>
+            <div class="icon" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="check">
+            <input type="checkbox" id="remember" />
+            تذكرني
+          </label>
+          <a class="link" href="#" id="forgot">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button class="btn" type="submit">دخول</button>
+
+        <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+        <div class="sep">أو</div>
+
+        <div class="mini-actions">
+          <button type="button" class="mini" id="guest">الدخول كزائر</button>
+          <button type="button" class="mini" id="create">إنشاء حساب</button>
+        </div>
+
+        <div class="footer">
+          <span>©</span>
+          <span id="year"></span>
+          <span>سنا بيوتي</span>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const emailEl = document.getElementById("email");
+    const passEl = document.getElementById("password");
+    const toggleBtn = document.getElementById("togglePass");
+    const rememberEl = document.getElementById("remember");
+    const msgEl = document.getElementById("msg");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    (function loadRemembered(){
+      const saved = localStorage.getItem("sanaBeautyRemember");
+      const savedEmail = localStorage.getItem("sanaBeautyEmail");
+      if(saved === "1" && savedEmail){
+        emailEl.value = savedEmail;
+        rememberEl.checked = true;
+      }
+    })();
+
+    toggleBtn.addEventListener("click", () => {
+      const isPass = passEl.type === "password";
+      passEl.type = isPass ? "text" : "password";
+      toggleBtn.textContent = isPass ? "إخفاء" : "إظهار";
+    });
+
+    function showMsg(text, type){
+      msgEl.textContent = text;
+      msgEl.classList.add("show");
+      msgEl.classList.remove("ok", "err");
+      msgEl.classList.add(type);
+    }
+
+    function isValidEmail(v){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(v.trim());
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = emailEl.value.trim();
+      const pass = passEl.value;
+
+      if(!email || !pass){
+        showMsg("فضلاً أدخل البريد الإلكتروني وكلمة المرور.", "err");
+        return;
+      }
+      if(!isValidEmail(email)){
+        showMsg("صيغة البريد الإلكتروني غير صحيحة.", "err");
+        return;
+      }
+      if(pass.length < 6){
+        showMsg("كلمة المرور يجب أن تكون 6 أحرف على الأقل.", "err");
+        return;
+      }
+
+      if(rememberEl.checked){
+        localStorage.setItem("sanaBeautyRemember", "1");
+        localStorage.setItem("sanaBeautyEmail", email);
+      } else {
+        localStorage.removeItem("sanaBeautyRemember");
+        localStorage.removeItem("sanaBeautyEmail");
+      }
+
+      showMsg("تم تسجيل الدخول بنجاح.", "ok");
+    });
+
+    document.getElementById("forgot").addEventListener("click", (e) => {
+      e.preventDefault();
+      showMsg("لاستعادة كلمة المرور تواصل مع الدعم.", "err");
+    });
+
+    document.getElementById("guest").addEventListener("click", () => {
+      showMsg("تم الدخول كزائر.", "ok");
+    });
+
+    document.getElementById("create").addEventListener("click", () => {
+      window.location.href = "register.html";
+    });
+  </script>
+</body>
+</html>
